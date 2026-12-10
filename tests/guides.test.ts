@@ -85,3 +85,15 @@ test("each guide's Settings table matches the settings its CSS lists", () => {
       expect.soft(own.has(knob) || shared.has(knob), `${name}: ${knob} is in the Settings table but no CSS lists it`).toBe(true)
   }
 })
+
+// TypeScript can't check this for us: turning on noUnusedLocals also checks Next's generated files.
+test("every guide file uses each name it imports", () => {
+  for (const name of Object.keys(guides)) {
+    const file = `app/docs/_guides/${name}/guide.tsx`
+    const text = readFileSync(file, "utf8")
+    const imports = [...text.matchAll(/^import (?:type )?\{([^}]+)\} from/gm)].flatMap((m) => m[1].split(",").map((s) => s.trim()).filter(Boolean))
+    const body = text.replace(/^import .*$/gm, "")
+    const unused = imports.filter((id) => !new RegExp(`\\b${id}\\b`).test(body))
+    expect(unused, file).toEqual([])
+  }
+})

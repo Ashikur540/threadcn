@@ -1,4 +1,4 @@
-import { C, ExternalLink, List } from "../../_ui/page-shell"
+import { C, ExternalLink } from "../../_ui/page-shell"
 import type { Guide } from "../types"
 import SkeletonCard from "./card"
 import SkeletonList from "./list"

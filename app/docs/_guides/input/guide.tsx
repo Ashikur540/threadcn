@@ -1,5 +1,5 @@
 import { BaseUiLink } from "../../_ui/guide-notes"
-import { C, ExternalLink, List } from "../../_ui/page-shell"
+import { C, ExternalLink } from "../../_ui/page-shell"
 import type { Guide } from "../types"
 import InputDisabled from "./disabled"
 import InputHelperText from "./helper-text"

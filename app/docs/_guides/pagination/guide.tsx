@@ -1,4 +1,4 @@
-import { C, List } from "../../_ui/page-shell"
+import { C } from "../../_ui/page-shell"
 import type { Guide } from "../types"
 import PaginationBasic from "./basic"
 import PaginationWithEllipsis from "./ellipsis"

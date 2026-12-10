@@ -1,4 +1,4 @@
-import { C, List } from "../../_ui/page-shell"
+import { C } from "../../_ui/page-shell"
 import type { Guide } from "../types"
 import AlertTitleOnly from "./title-only"
 import AlertVariants from "./variants"

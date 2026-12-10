@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs"
 import { render, screen } from "@testing-library/react"
 
+import { CodeBlock } from "@/app/_site/code-block"
 import ButtonLoading from "@/app/docs/_guides/button/loading"
 import SpinnerDemo from "@/app/docs/_demos/spinner"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/registry/threadcn/ui/accordion"
@@ -44,4 +45,18 @@ test("a disabled Accordion item fades and doesn't underline on hover", () => {
   expect(trigger.hasAttribute("data-disabled")).toBe(true)
   expect(trigger.className).toContain("data-disabled:opacity-50")
   expect(readFileSync("registry/threadcn/styles/accordion.css", "utf8")).toContain(".tx-accordion-trigger:hover:where(:not([data-disabled]))")
+})
+
+// Long code scrolls, so the block takes keyboard focus. A screen reader then needs a name for what it reached,
+// and two blocks on one page must not share it.
+test("a code block can be reached with Tab and is named after its file", () => {
+  render(
+    <>
+      <CodeBlock file="app/layout.tsx" code="export default 1" />
+      <CodeBlock file="app/page.tsx" code="export default 2" />
+    </>,
+  )
+  const block = screen.getByRole("region", { name: "Code: app/layout.tsx" })
+  expect(block).toHaveAttribute("tabindex", "0")
+  expect(screen.getByRole("region", { name: "Code: app/page.tsx" })).toBeInTheDocument()
 })
