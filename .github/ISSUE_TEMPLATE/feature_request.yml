@@ -1,0 +1,16 @@
+name: Idea or new component
+description: Ask for a component, a prop, or a new fabric.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What you want, and what you would use it for.
+    validations:
+      required: true
+  - type: textarea
+    id: shadcn
+    attributes:
+      label: shadcn/ui
+      description: If shadcn/ui already has it, a link to its docs page.

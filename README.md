@@ -24,15 +24,15 @@ threadcn uses the shadcn CLI. In a project that already has shadcn/ui set up (Ba
 
 3. Put the fabric on your page: `<body className="tx-fabric">`.
 
-Live preview of every component: https://threadcn.vercel.app
+Every component has a guide with examples, props and accessibility notes: https://threadcn.vercel.app/docs/components
 
 ## Status
 
-Early and moving fast: 40 components so far. Docs pages are coming. Watch or star the repo to follow along.
+Version 0.1.0, the first release: 40 components. New components and fabrics are on the way. See [CHANGELOG.md](CHANGELOG.md) for what changed, and watch or star the repo to follow along.
 
 ## Contributing
 
-Want to fix something or add a component? [CONTRIBUTING.md](CONTRIBUTING.md) shows how to run the project and walks through adding a new component step by step.
+Want to fix something or add a component? [CONTRIBUTING.md](CONTRIBUTING.md) shows how to run the project and walks through adding a new component step by step. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md). Found a security problem? See [SECURITY.md](SECURITY.md).
 
 ## License
 
