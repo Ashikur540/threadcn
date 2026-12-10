@@ -3,7 +3,7 @@
 What changed in each release. threadcn follows [semantic versioning](https://semver.org): a new major version means something you
 installed may need changes.
 
-## 0.1.0 (not released yet)
+## 0.1.0 (2026-12-10)
 
 The first public release.
 
