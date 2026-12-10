@@ -9,6 +9,7 @@
  *   --_lift                 how high the patch sits above the fabric
  *   --_shadow               soft shadow under the patch
  *   --_stitch               thread color
+ *   --_thread               how thick the thread is
  *   --_inset, --_radius     where the stitch is drawn (read by <Stitch />)
  */
 @layer components {
@@ -147,6 +148,10 @@
   @media (forced-colors: active) {
     :root .tx-button {
       border: 1px solid CanvasText;
+    }
+    /* The current page in Pagination is a leather patch, which is only color. A thick border keeps it apart. */
+    :root .tx-button[aria-current="page"] {
+      border-width: 3px;
     }
   }
 }

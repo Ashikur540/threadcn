@@ -77,7 +77,10 @@
         "background-repeat": "no-repeat"
       },
       ".tx-pocket-shortcut": {
-        "color": "color-mix(in srgb, currentColor 70%, transparent)"
+        "color": "color-mix(in srgb, currentColor 80%, transparent)"
+      },
+      ".tx-pocket-item[data-variant=\"destructive\"] .tx-pocket-shortcut": {
+        "color": "inherit"
       },
       "@media (prefers-reduced-motion: reduce)": {
         ":root .tx-pocket": {
@@ -88,13 +91,16 @@
         ":root .tx-pocket": {
           "border": "1px solid CanvasText"
         },
-        ":root .tx-pocket-item[data-highlighted]": {
+        ":root .tx-pocket-item[data-highlighted], :root .tx-pocket-item[data-variant=\"destructive\"][data-highlighted]": {
           "forced-color-adjust": "none",
           "background-color": "Highlight",
           "color": "HighlightText"
         },
         ":root .tx-pocket-tick": {
           "border-color": "CanvasText"
+        },
+        ":root .tx-pocket-separator": {
+          "border-top": "1px solid CanvasText"
         },
         ":root .tx-pocket-dot": {
           "forced-color-adjust": "none",

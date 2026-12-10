@@ -55,9 +55,9 @@ export default {
       {
         part: "PaginationLink",
         name: "size",
-        type: '"default" | "sm" | "icon" | "icon-sm"',
+        type: '"default" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg"',
         def: '"icon"',
-        what: "Uses the Button sizes. icon and icon-sm make a square for a page number. Previous and Next use default; pass sm to make them smaller.",
+        what: "Any Button size, like in shadcn/ui. The icon sizes make a square for a page number. Previous and Next use default; pass sm to make them smaller.",
       },
       {
         part: "PaginationPrevious, PaginationNext",
@@ -69,21 +69,22 @@ export default {
     ],
     more: (
       <p>
-        There is no <C>disabled</C> prop, because a link can not be disabled. On the first page, leave <C>PaginationPrevious</C> out, and on the
+        There is no <C>disabled</C> prop, because a link cannot be disabled. On the first page, leave <C>PaginationPrevious</C> out, and on the
         last page leave out <C>PaginationNext</C>. There are no settings of its own: the links use the Button styles.
       </p>
     ),
   },
   accessibility: [
     <>
-      <strong>A named landmark.</strong> <C>Pagination</C> is a <C>&lt;nav&gt;</C> with <C>aria-label=&quot;pagination&quot;</C>. If a page has
+      <strong>A named landmark.</strong> <C>Pagination</C> is a <C>&lt;nav&gt;</C> with <C>aria-label=&quot;pagination&quot;</C>, a part of the page screen
+      reader users can jump straight to. If a page has
       more than one, give each its own name, like <C>aria-label=&quot;Reviews, pages&quot;</C>. Your label replaces the built-in one.
     </>,
     <><strong>The current page</strong> has <C>aria-current=&quot;page&quot;</C>, so screen readers say it is the page you are on.</>,
     <>
       <strong>Real links.</strong> Each page is an <C>&lt;a&gt;</C>, and screen readers call it a link. shadcn/ui&apos;s version is announced
       as a button; threadcn keeps the link role, because it takes you to a new page. Tab moves to each link and Enter follows it. A link needs an <C>href</C>, or the keyboard
-      can not reach it.
+      cannot reach it.
     </>,
     <>
       <strong>Previous and Next</strong> have <C>aria-label=&quot;Go to previous page&quot;</C> and <C>&quot;Go to next page&quot;</C>, so they

@@ -38,7 +38,7 @@ export function PageShell({
     <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_12rem]">
       <article className="min-w-0">
         <header className="mb-6 grid gap-3">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm text-(--tx-muted-foreground)">
+          <nav aria-label="Docs breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm text-(--tx-muted-foreground)">
             {crumbs.map((c) => (
               <span key={c.href} className="flex items-center gap-1.5">
                 <Link href={c.href} className="hover:text-(--tx-thread)">
@@ -63,7 +63,7 @@ export function PageShell({
       </article>
 
       {toc.length > 0 && (
-        <aside className="max-xl:hidden">
+        <div className="max-xl:hidden">
           <nav aria-label="On this page" className="sticky top-22 grid gap-1 border-l-[1.6px] border-dashed border-(--tx-thread)/60 pl-4 text-sm">
             <p className="mb-1 font-(family-name:--tx-font-patch) font-semibold">On this page</p>
             {toc.map((item) => (
@@ -72,7 +72,7 @@ export function PageShell({
               </a>
             ))}
           </nav>
-        </aside>
+        </div>
       )}
     </div>
   )

@@ -158,3 +158,12 @@ test("toast() shows a stitched toast in the Toaster", async () => {
   expect(root).toHaveClass("tx-toast")
   expect(stitches(root)).toHaveLength(1)
 })
+
+// The toast already announces its title. A Spinner inside would add its own "Loading" on top.
+test("a loading toast's spinner is hidden from screen readers", async () => {
+  render(<Toaster />)
+  toast.add({ title: "Saving your order", type: "loading" })
+  const root = (await screen.findByText("Saving your order")).closest('[data-slot="toast"]')!
+  const icon = root.querySelector('[data-slot="toast-icon"]')!
+  expect(icon).toHaveAttribute("aria-hidden", "true")
+})

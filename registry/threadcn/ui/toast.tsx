@@ -131,7 +131,8 @@ const ICON_PATHS: Record<string, React.ReactNode> = {
 
 /** The small mark at the start of a toast, chosen by its `type`. */
 function ToastIcon({ type }: { type: string | undefined }) {
-  if (type === "loading") return <Spinner data-slot="toast-icon" className="size-[18px]" />
+  // aria-hidden: the toast already reads out its title, so the Spinner's own "Loading" would be said on top.
+  if (type === "loading") return <Spinner data-slot="toast-icon" aria-hidden="true" className="size-[18px]" />
   const paths = type ? ICON_PATHS[type] : undefined
   if (!paths) return null
   return (

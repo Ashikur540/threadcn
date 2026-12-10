@@ -71,7 +71,7 @@ export default {
       [
         "--_radius",
         "How round the stitch is (13px by default). The option itself is always a circle, so a smaller value only makes the stitch squarer. Most of the time, leave it alone.",
-        "[--_radius:13px]",
+        "[--_radius:6px]",
       ],
     ],
   },

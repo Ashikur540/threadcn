@@ -45,7 +45,7 @@ export default {
       { part: "PopoverContent", name: "sideOffset", type: "number", def: "6", what: "Gap in pixels between the button and the pocket." },
       { part: "PopoverContent", name: "align", type: '"start" | "center" | "end"', def: '"center"', what: "How the pocket lines up with the button." },
       { part: "PopoverContent", name: "alignOffset", type: "number", def: "0", what: "Moves the pocket along that line, in pixels." },
-      { part: "PopoverHeader", name: "(part)", type: "div", def: "none", what: "New in threadcn. A plain div that stacks the title and the text with a small gap." },
+      { part: "PopoverHeader", name: "(part)", type: "div", def: "none", what: "Same as shadcn/ui. A plain div that stacks the title and the text with a small gap." },
       { part: "any part", name: "className", type: "string", def: "none", what: "Your own Tailwind classes. If they clash with a built-in style, yours win. The width is w-72; change it with a class like w-80." },
     ],
     more: (

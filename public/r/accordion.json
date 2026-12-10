@@ -52,6 +52,11 @@
         ":root .tx-accordion-icon, :root .tx-accordion-content": {
           "transition": "none"
         }
+      },
+      "@media (forced-colors: active)": {
+        ":root .tx-accordion-item + .tx-accordion-item": {
+          "border-top": "1px solid CanvasText"
+        }
       }
     }
   },

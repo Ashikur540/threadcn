@@ -25,7 +25,7 @@ export default {
     {
       slug: "disabled",
       title: "A disabled tab",
-      description: "Add `disabled` to a `TabsTrigger`. It fades and can not be opened, for example while there are no reviews yet.",
+      description: "Add `disabled` to a `TabsTrigger`. It fades and cannot be opened, for example while there are no reviews yet.",
       Component: TabsDisabled,
     },
     {
@@ -46,7 +46,7 @@ export default {
         </BaseUiLink>
         , like <C>value</C>, <C>defaultValue</C> and <C>onValueChange</C> on <C>Tabs</C>, <C>activateOnFocus</C> and <C>loopFocus</C> on{" "}
         <C>TabsList</C>, <C>disabled</C> on <C>TabsTrigger</C>, and <C>keepMounted</C> on <C>TabsContent</C>. Each trigger and its panel share the
-        same <C>value</C>.
+        same <C>value</C>. <C>tabsListVariants()</C> is also exported, if you need the tab list classes somewhere else.
       </p>
     ),
     rows: [
@@ -108,7 +108,7 @@ export default {
       the list, Tab moves on to the open panel.
     </>,
     <>
-      <strong>Disabled tabs</strong> fade to half strength and can not be opened. The arrow keys still stop on them, so screen reader users
+      <strong>Disabled tabs</strong> fade to half strength and cannot be opened. The arrow keys still stop on them, so screen reader users
       know the tab is there.
     </>,
     <>

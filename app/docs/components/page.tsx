@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 export default function ComponentsPage() {
   return (
     <div className="grid gap-6">
-      <header className="grid gap-3">
-        <nav aria-label="Breadcrumb" className="text-sm text-(--tx-muted-foreground)">
+      <div className="grid gap-3">
+        <nav aria-label="Docs breadcrumb" className="text-sm text-(--tx-muted-foreground)">
           <Link href="/docs" className="hover:text-(--tx-thread)">
             Docs
           </Link>
@@ -24,7 +24,7 @@ export default function ComponentsPage() {
         <p className="max-w-[62ch] text-lg text-(--tx-muted-foreground)">
           {components.length} components, each one stitched. Same names and props as shadcn/ui, so what you know carries over.
         </p>
-      </header>
+      </div>
       <ComponentBrowser />
       <PrevNext href="/docs/components" />
     </div>

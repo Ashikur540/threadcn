@@ -176,7 +176,7 @@ export function buildRegistry() {
       // Progress, Slider, Skeleton and Spinner draw no stitch, but read the fabric tokens.
       component("progress", "Progress", "A bar that shows how far along something is, like an upload.", { needs: ["@threadcn/base"] }),
       component("slider", "Slider", "Drag a thumb to pick a number, or two thumbs for a range.", { needs: ["@threadcn/base"] }),
-      component("skeleton", "Skeleton", "A gray shape that holds the place of content while it loads.", { needs: ["@threadcn/base"] }),
+      component("skeleton", "Skeleton", "A faint shape that holds the place of content while it loads.", { needs: ["@threadcn/base"] }),
       component("spinner", "Spinner", "A turning ring of stitches that says \"loading, please wait\".", { needs: ["@threadcn/base"] }),
       component("toast", "Toast", "A short message that pops up in a corner, then goes away."),
       component("accordion", "Accordion", "A stack of sections you open and close, like an FAQ.", { needs: ["@threadcn/base"] }),

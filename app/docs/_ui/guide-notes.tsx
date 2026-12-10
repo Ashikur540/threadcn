@@ -67,9 +67,10 @@ function Sections({ guide, place }: { guide: Guide; place: Section["place"] }) {
 const cell = "border-b border-dashed border-(--tx-field-border)/50 px-3 py-2.5 text-left align-top"
 const mono = `${cell} font-mono text-[13px]`
 
-function Table({ head, children }: { head: string[]; children: ReactNode }) {
+/** A wide table that scrolls sideways on phones. It can take focus, so keyboard users can scroll it too. */
+function Table({ label, head, children }: { label: string; head: string[]; children: ReactNode }) {
   return (
-    <div className="overflow-x-auto">
+    <div role="region" aria-label={label} tabIndex={0} className="overflow-x-auto focus-visible:outline-3 focus-visible:outline-(--tx-ring)">
       <table className="w-full min-w-[36rem] border-collapse text-[15px]">
         <thead>
           <tr className="font-(family-name:--tx-font-patch)">
@@ -90,7 +91,7 @@ function Table({ head, children }: { head: string[]; children: ReactNode }) {
 function PropsTable({ rows }: { rows: PropRow[] }) {
   const parts = rows.some((r) => r.part)
   return (
-    <Table head={[...(parts ? ["Part"] : []), "Prop", "Type", "Default", "What it does"]}>
+    <Table label="Props" head={[...(parts ? ["Part"] : []), "Prop", "Type", "Default", "What it does"]}>
       {rows.map((p) => (
         <tr key={`${p.part ?? ""}-${p.name}`}>
           {parts && <td className={cell}>{p.part}</td>}
@@ -110,7 +111,7 @@ function PropsTable({ rows }: { rows: PropRow[] }) {
 function SettingsTable({ rows }: { rows: SettingRow[] }) {
   const examples = rows.some((r) => r[2])
   return (
-    <Table head={["Setting", "What it changes", ...(examples ? ["Example class"] : [])]}>
+    <Table label="Settings" head={["Setting", "What it changes", ...(examples ? ["Example class"] : [])]}>
       {rows.map(([name, what, example]) => (
         <tr key={name}>
           <td className={`${cell} whitespace-nowrap`}>
