@@ -135,6 +135,8 @@ The tests tell you if a step is missing. They fail when:
 - two headings on a page share an id
 - something animates without turning off under reduced motion
 
+When you open a pull request, GitHub runs the same checks for you (the **Checks** job in `.github/workflows/ci.yml`). It also fails if the files in `public/r` are out of date. A pull request can only be merged once it passes.
+
 ## Writing style
 
 Docs and descriptions use plain, everyday words, so anyone can follow them. Say what the user sees ("the stitch follows the corner") rather than how the code does it.
