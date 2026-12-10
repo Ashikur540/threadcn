@@ -18,9 +18,12 @@ export function CodeBlock({ code, file, className }: { code: string; file?: stri
         <span className="font-mono text-[13px] opacity-80">{file ?? ""}</span>
         <CopyButton text={code} />
       </div>
-      {/* tabIndex: long code scrolls, and keyboard users need to reach it to scroll it with the arrow keys. */}
+      {/* tabIndex: long code scrolls, and keyboard users need to reach it to scroll it with the arrow keys.
+          role and aria-label tell screen reader users what they reached. The file name keeps each name unique on the page. */}
       <pre
         tabIndex={0}
+        role="region"
+        aria-label={file ? `Code: ${file}` : "Code"}
         className="max-h-[32rem] overflow-auto p-4 font-mono text-sm leading-relaxed focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-(--tx-ring)"
       >
         <code>{code}</code>
