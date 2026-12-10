@@ -1,5 +1,5 @@
 import { BaseUiLink } from "../../_ui/guide-notes"
-import { C, List } from "../../_ui/page-shell"
+import { C } from "../../_ui/page-shell"
 import type { Guide } from "../types"
 import AvatarWithBadge from "./badge"
 import AvatarFallbackExample from "./fallback"

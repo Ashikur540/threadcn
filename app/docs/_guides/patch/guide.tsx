@@ -1,4 +1,4 @@
-import { C, List } from "../../_ui/page-shell"
+import { C } from "../../_ui/page-shell"
 import type { Guide } from "../types"
 import PatchAsLink from "./as-link"
 import PatchCustom from "./custom"

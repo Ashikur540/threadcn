@@ -1,4 +1,4 @@
-import { C, List } from "../../_ui/page-shell"
+import { C } from "../../_ui/page-shell"
 import type { Guide } from "../types"
 import CardCustom from "./custom"
 import CardFull from "./full"
