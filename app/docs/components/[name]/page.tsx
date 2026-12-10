@@ -11,7 +11,8 @@ import { CopyButton, InstallCommand } from "../../../_site/copy"
 import { repoUrl } from "../../../_site/github"
 import { demos } from "../../_demos"
 import { guides } from "../../_guides"
-import { exportsOf, getItem, readSource, stylePath } from "../../_lib/registry"
+import { examplePath, exportsOf, getItem, readSource, stylePath } from "../../_lib/registry"
+import { GuideNotes, guideToc } from "../../_ui/guide-notes"
 import { InstallTabs } from "../../_ui/install-tabs"
 import { C, H2, H3, PageShell, type TocItem } from "../../_ui/page-shell"
 import { Preview } from "../../_ui/preview"
@@ -53,7 +54,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ name
     ...(guide?.examples.length
       ? [{ id: "examples", title: "Examples" }, ...guide.examples.map((e) => ({ id: e.slug, title: e.title, depth: 2 as const }))]
       : []),
-    ...(guide?.toc ?? []),
+    ...(guide ? guideToc(guide) : []),
   ]
 
   const manual = (
@@ -158,11 +159,11 @@ export default async function ComponentPage({ params }: { params: Promise<{ name
       {guide && guide.examples.length > 0 && (
         <>
           <H2 id="examples">Examples</H2>
-          {guide.examples.map(({ slug, title, description, file, Component }) => (
+          {guide.examples.map(({ slug, title, description, Component }) => (
             <section key={slug} aria-labelledby={slug} className="grid gap-3">
               <H3 id={slug}>{title}</H3>
               <p>{description.split("`").map((part, i) => (i % 2 ? <C key={i}>{part}</C> : part))}</p>
-              <Preview label={title} code={<CodeBlock file={file.split("/").pop()} code={readSource(file)} />}>
+              <Preview label={title} code={<CodeBlock file={`${slug}.tsx`} code={readSource(examplePath(name, slug))} />}>
                 <Component />
               </Preview>
             </section>
@@ -170,7 +171,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ name
         </>
       )}
 
-      {guide?.Notes && <guide.Notes />}
+      {guide && <GuideNotes guide={guide} />}
     </PageShell>
   )
 }

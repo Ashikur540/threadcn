@@ -27,6 +27,9 @@ export function readSource(path: string) {
   return readFileSync(fromRoot(path), "utf8").replace(/@\/registry\/threadcn\/ui\//g, "@/components/ui/").trimEnd()
 }
 
+/** Where a guide example lives: its slug is its file name in the guide folder. */
+export const examplePath = (name: string, slug: string) => `app/docs/_guides/${name}/${slug}.tsx`
+
 /** Everything a component file exports, for the import line in Usage (components and helpers like buttonVariants). Types are left out. */
 export function exportsOf(name: string) {
   const text = readFileSync(fromRoot(`registry/threadcn/ui/${name}.tsx`), "utf8")
