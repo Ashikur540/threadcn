@@ -1,0 +1,55 @@
+# Runs on every pull request and on main. The main branch rule requires the "Checks" job to pass,
+# so keep that name if you edit this file.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to the same pull request stops the older run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.3.0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Tests
+        run: pnpm test
+
+      # The files people install from (registry.json, public/r, the fabric CSS) are built from the
+      # components. If a pull request changes a component but not these files, this step fails.
+      - name: Registry files are up to date
+        run: |
+          pnpm registry:build
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            echo "Run pnpm registry:build and commit the changed files."
+            exit 1
+          fi
+
+      - name: Build the site
+        run: pnpm build
