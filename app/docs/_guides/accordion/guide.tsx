@@ -71,7 +71,7 @@ export default {
   accessibility: [
     <>
       <strong>Keyboard.</strong> Each question is a real <C>&lt;button&gt;</C>. Tab moves from one question to the next, and Enter or Space
-      opens or closes it. Base UI 1.9 no longer moves between questions with the arrow keys; it follows the updated ARIA guidance.
+      opens or closes it. The arrow keys don&apos;t move between questions; Tab does.
     </>,
     <>
       <strong>Screen readers</strong> hear each question as a button that is expanded or collapsed (<C>aria-expanded</C>). Each question sits

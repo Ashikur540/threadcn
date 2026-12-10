@@ -17,7 +17,7 @@ export default {
     {
       slug: "sizes",
       title: "Sizes",
-      description: 'sm makes a smaller strap and thumb for tight rows. Leave size out for the default.',
+      description: '`size="sm"` makes a smaller strap and thumb for tight rows. Leave `size` out for the default.',
       Component: SwitchSizes,
     },
     {

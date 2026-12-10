@@ -70,11 +70,11 @@ export default {
   accessibility: [
     <>
       <strong>A named landmark.</strong> <C>Breadcrumb</C> is a <C>&lt;nav&gt;</C> with <C>aria-label=&quot;breadcrumb&quot;</C>, so screen
-      reader users can jump to it. The trail inside is an ordered list (<C>&lt;ol&gt;</C>).
+      reader users can jump to it. (A landmark is a part of the page that screen readers list, so people can jump straight to it.) The trail inside is an ordered list (<C>&lt;ol&gt;</C>).
     </>,
     <>
       <strong>The current page.</strong> <C>BreadcrumbPage</C> has <C>aria-current=&quot;page&quot;</C>, so screen readers say it is the page
-      you are on. It is shown in bold and is not a real link: it has <C>aria-disabled=&quot;true&quot;</C> and no <C>href</C>, so you can not
+      you are on. It is shown in bold and is not a real link: it has <C>aria-disabled=&quot;true&quot;</C> and no <C>href</C>, so you cannot
       Tab to it.
     </>,
     <>

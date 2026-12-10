@@ -11,7 +11,7 @@ import { CopyButton, InstallCommand } from "../../../_site/copy"
 import { repoUrl } from "../../../_site/github"
 import { demos } from "../../_demos"
 import { guides } from "../../_guides"
-import { examplePath, exportsOf, getItem, readSource, stylePath } from "../../_lib/registry"
+import { exampleSource, exportsOf, getItem, readSource, stylePath } from "../../_lib/registry"
 import { GuideNotes, guideToc } from "../../_ui/guide-notes"
 import { InstallTabs } from "../../_ui/install-tabs"
 import { C, H2, H3, PageShell, type TocItem } from "../../_ui/page-shell"
@@ -163,7 +163,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ name
             <section key={slug} aria-labelledby={slug} className="grid gap-3">
               <H3 id={slug}>{title}</H3>
               <p>{description.split("`").map((part, i) => (i % 2 ? <C key={i}>{part}</C> : part))}</p>
-              <Preview label={title} code={<CodeBlock file={`${slug}.tsx`} code={readSource(examplePath(name, slug))} />}>
+              <Preview label={title} code={<CodeBlock file={`${slug}.tsx`} code={exampleSource(name, slug)} />}>
                 <Component />
               </Preview>
             </section>

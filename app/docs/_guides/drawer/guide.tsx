@@ -72,7 +72,7 @@ export default {
         name: "showSwipeHandle",
         type: "boolean",
         def: "false",
-        what: "New in threadcn. Adds a short dashed thread to grab. It lies flat on top and bottom drawers and stands up on left and right ones.",
+        what: "Same as shadcn/ui. Adds a short dashed thread to grab. It lies flat on top and bottom drawers and stands up on left and right ones.",
       },
       {
         part: "Drawer",
@@ -96,8 +96,8 @@ export default {
           6rem. Left and right drawers are 75% of the screen wide, and 24rem from the <C>sm</C> breakpoint up.
         </p>
         <p>
-          <strong>Not modal.</strong> With <C>modal=&#123;false&#125;</C> or <C>modal=&quot;trap-focus&quot;</C>, the dim layer is not drawn and the
-          page behind stays usable.
+          <strong>Not modal.</strong> With <C>modal=&#123;false&#125;</C>, the dim layer is not drawn and the page behind stays usable. With{" "}
+          <C>modal=&quot;trap-focus&quot;</C>, the mouse and touch can use the page behind, but Tab stays inside the drawer.
         </p>
       </>
     ),

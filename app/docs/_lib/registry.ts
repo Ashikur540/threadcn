@@ -30,6 +30,14 @@ export function readSource(path: string) {
 /** Where a guide example lives: its slug is its file name in the guide folder. */
 export const examplePath = (name: string, slug: string) => `app/docs/_guides/${name}/${slug}.tsx`
 
+/**
+ * An example's code as the Code tab shows it. "States" examples freeze the focus look with
+ * data-docs-focus, which only the docs' own CSS knows, so it is left out of the code people copy.
+ */
+export function exampleSource(name: string, slug: string) {
+  return readSource(examplePath(name, slug)).replace(/ data-docs-focus/g, "")
+}
+
 /** Everything a component file exports, for the import line in Usage (components and helpers like buttonVariants). Types are left out. */
 export function exportsOf(name: string) {
   const text = readFileSync(fromRoot(`registry/threadcn/ui/${name}.tsx`), "utf8")

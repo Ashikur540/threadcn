@@ -27,7 +27,7 @@ export default {
     {
       slug: "with-icon",
       title: "With an icon",
-      description: 'Put any SVG icon before the text and the button sizes it. For a round icon button, add shape="round" and an aria-label.',
+      description: 'Put any SVG icon before the text and the button sizes it. For a round icon button, add `shape="round"` and an `aria-label`.',
       Component: ButtonWithIcon,
     },
     {
@@ -99,6 +99,7 @@ export default {
       ["--_lift", "How high the patch sits, and so how far it sinks when pressed"],
       ["--_shadow", "The soft shadow under the patch"],
       ["--_stitch", "Thread color"],
+      ["--_thread", "How thick the thread is"],
       ["--_inset", "How far the stitch sits inside the edge"],
       ["--_radius", "How round the corners are"],
     ],
@@ -119,7 +120,7 @@ export default {
       from screen readers.
     </>,
     <>
-      <strong>Contrast.</strong> Text on every button is easy to read: it passes the WCAG AA contrast check, also in the darker hover color. A test
+      <strong>Contrast.</strong> Text on every button is easy to read: it passes the WCAG AA contrast check (the common rule for how readable text must be), also in the darker hover color. A test
       checks this.
     </>,
   ],

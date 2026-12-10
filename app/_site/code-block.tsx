@@ -18,7 +18,11 @@ export function CodeBlock({ code, file, className }: { code: string; file?: stri
         <span className="font-mono text-[13px] opacity-80">{file ?? ""}</span>
         <CopyButton text={code} />
       </div>
-      <pre className="max-h-[32rem] overflow-auto p-4 font-mono text-sm leading-relaxed">
+      {/* tabIndex: long code scrolls, and keyboard users need to reach it to scroll it with the arrow keys. */}
+      <pre
+        tabIndex={0}
+        className="max-h-[32rem] overflow-auto p-4 font-mono text-sm leading-relaxed focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-(--tx-ring)"
+      >
         <code>{code}</code>
       </pre>
     </div>

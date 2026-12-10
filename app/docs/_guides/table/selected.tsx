@@ -10,7 +10,7 @@ const yours = 32
 
 export default function TableSelected() {
   return (
-    <Table className="max-w-sm">
+    <Table aria-label="Waist sizes" className="max-w-sm">
       <TableHeader>
         <TableRow>
           <TableHead scope="col">Size</TableHead>

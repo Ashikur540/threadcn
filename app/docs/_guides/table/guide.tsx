@@ -67,7 +67,11 @@ export default {
     </>,
     <>
       <strong>Selected rows.</strong> The tint from <C>data-state=&quot;selected&quot;</C> is only a look. Screen readers don&apos;t hear it, so
-      say it in words too (the size example adds a hidden &quot;your size&quot;).
+      say it in words too (the selected row example adds a hidden &quot;your size&quot;).
+    </>,
+    <>
+      <strong>Wide tables.</strong> A table wider than its space scrolls sideways. Chrome and Firefox let keyboard users Tab to that scroll box
+      and use the arrow keys. Safari only does this if something inside can take focus, like a link in a cell.
     </>,
     <><strong>Reduced motion.</strong> If the visitor turns motion off in their system, the row tint on hover shows at once, without a fade.</>,
     <>

@@ -30,7 +30,7 @@ export default {
     {
       slug: "vertical",
       title: "Vertical",
-      description: 'orientation="vertical" stacks the items in a column. The Up and Down arrow keys then move between them.',
+      description: '`orientation="vertical"` stacks the items in a column. The Up and Down arrow keys then move between them.',
       Component: ToggleGroupVertical,
     },
     {

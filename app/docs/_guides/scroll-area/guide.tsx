@@ -64,7 +64,7 @@ export default {
           <C>ScrollArea</C> or <C>pb-4</C> on your content.
         </p>
         <p>
-          The bar is a thin line in the thread color. It gets brighter while you hover the bar or scroll.
+          The bar is a thin line in the thread color. It gets brighter while the mouse is over the box, or while it scrolls.
         </p>
       </>
     ),

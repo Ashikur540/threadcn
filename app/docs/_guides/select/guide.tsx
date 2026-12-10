@@ -17,7 +17,7 @@ export default {
     {
       slug: "sizes",
       title: "Sizes",
-      description: 'Put size="sm" on SelectTrigger for a shorter field in tight rows. Leave it out for the default.',
+      description: 'Put `size="sm"` on `SelectTrigger` for a shorter field in tight rows. Leave it out for the default.',
       Component: SelectSizes,
     },
     {

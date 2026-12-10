@@ -88,7 +88,7 @@ const brandCss = `/* your brand colors, threadcn's stitching */
 
 export default function Home() {
   return (
-    <main>
+    <main id="main">
       <Quilt />
       <Seamline />
 

@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { demos } from "@/app/docs/_demos"
 import { guides } from "@/app/docs/_guides"
 import { guideToc } from "@/app/docs/_ui/guide-notes"
-import { examplePath, exportsOf, getItem, pages } from "@/app/docs/_lib/registry"
+import { examplePath, exampleSource, exportsOf, getItem, pages } from "@/app/docs/_lib/registry"
 import { components } from "@/app/_site/catalog"
 
 test("every component has a demo file and an entry in the demo index", () => {
@@ -37,6 +37,12 @@ test("headings on a component page have unique ids, so every menu link lands in 
   for (const [name, guide] of Object.entries(guides)) {
     const ids = [...fixed, ...guide.examples.map((e) => e.slug), ...guideToc(guide).map((t) => t.id)]
     expect(ids.length, name).toBe(new Set(ids).size)
+  }
+})
+
+test("the code people copy from an example has no docs-only attributes", () => {
+  for (const [name, guide] of Object.entries(guides)) {
+    for (const { slug } of guide.examples) expect(exampleSource(name, slug), `${name}/${slug}`).not.toContain("data-docs-")
   }
 })
 

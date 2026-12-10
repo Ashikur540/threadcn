@@ -42,7 +42,7 @@ export default {
           </li>
           <li>
             <C>PocketCardTag</C> is a <C>&lt;span&gt;</C>: the cream hang tag on the right edge, for a size or a short note. It is placed on the edge
-            for you, wherever it sits inside the card.
+            for you. Put it straight inside <C>PocketCard</C>, not inside another part, or it lines up with that part instead.
           </li>
           <li>
             <C>PocketCardHeader</C> holds <C>PocketCardTitle</C> and <C>PocketCardAction</C> (the right side, like a price). All three are{" "}
