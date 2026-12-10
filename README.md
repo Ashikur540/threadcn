@@ -30,6 +30,10 @@ Live preview of every component: https://threadcn.vercel.app
 
 Early and moving fast: 40 components so far. Docs pages are coming. Watch or star the repo to follow along.
 
+## Contributing
+
+Want to fix something or add a component? [CONTRIBUTING.md](CONTRIBUTING.md) shows how to run the project and walks through adding a new component step by step.
+
 ## License
 
 [MIT](LICENSE)
