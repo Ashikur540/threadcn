@@ -100,6 +100,21 @@ export function C({ children }: { children: React.ReactNode }) {
   return <code className="rounded bg-(--tx-field-foreground)/10 px-1.5 py-0.5 font-mono text-[0.9em]">{children}</code>
 }
 
+/** A bulleted list in a docs page. `ordered` numbers it instead. */
+export function List({ ordered, children }: { ordered?: boolean; children: React.ReactNode }) {
+  const Tag = ordered ? "ol" : "ul"
+  return <Tag className={`grid ${ordered ? "list-decimal" : "list-disc"} gap-2 pl-5`}>{children}</Tag>
+}
+
+/** A link to another site. It opens in a new tab. */
+export function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-4">
+      {children}
+    </a>
+  )
+}
+
 /** Previous and next docs page. On phones it sticks to the bottom of the screen. */
 // Previous / next: leather hang tags with a copper rivet, like the tag on a pair of jeans.
 const tag =

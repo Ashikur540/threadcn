@@ -20,7 +20,10 @@ test("the docs mount one Toaster, in the layout, and no example mounts another",
   expect(readFileSync("app/docs/layout.tsx", "utf8")).toContain("<Toaster />")
   for (const dir of ["app/docs/_demos", "app/docs/_guides"]) {
     for (const file of readdirSync(dir, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".tsx"))) {
-      const code = readFileSync(`${dir}/${file}`, "utf8").replace(/^\s*\/\/.*$/gm, "") // comments may mention it
+      // Comments and quoted text (like a guide's example descriptions) may mention it; only real JSX counts.
+      const code = readFileSync(`${dir}/${file}`, "utf8")
+        .replace(/^\s*\/\/.*$/gm, "")
+        .replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/g, '""')
       expect(code, file).not.toMatch(/<Toaster[\s>/]/)
     }
   }

@@ -2,7 +2,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs"
 
 import { demos } from "@/app/docs/_demos"
 import { guides } from "@/app/docs/_guides"
-import { exportsOf, getItem, pages } from "@/app/docs/_lib/registry"
+import { guideToc } from "@/app/docs/_ui/guide-notes"
+import { examplePath, exportsOf, getItem, pages } from "@/app/docs/_lib/registry"
 import { components } from "@/app/_site/catalog"
 
 test("every component has a demo file and an entry in the demo index", () => {
@@ -17,10 +18,25 @@ test("every guide belongs to a real component and its example files exist", () =
   for (const [name, guide] of Object.entries(guides)) {
     expect(getItem(name), name).toBeDefined()
     for (const example of guide.examples) {
-      expect(existsSync(example.file), example.file).toBe(true)
+      expect(existsSync(examplePath(name, example.slug)), `${name}/${example.slug}`).toBe(true)
       // The page draws `text` in backticks as code, so an odd count would flip code and prose.
       expect(example.description.split("`").length % 2, example.description).toBe(1)
     }
+  }
+})
+
+test("every example file in a guide folder is shown on the page", () => {
+  for (const [name, guide] of Object.entries(guides)) {
+    const files = readdirSync(`app/docs/_guides/${name}`).filter((f) => f.endsWith(".tsx") && f !== "guide.tsx")
+    expect(files.map((f) => f.replace(".tsx", "")).sort(), name).toEqual(guide.examples.map((e) => e.slug).sort())
+  }
+})
+
+test("headings on a component page have unique ids, so every menu link lands in the right place", () => {
+  const fixed = ["preview", "installation", "usage", "examples"]
+  for (const [name, guide] of Object.entries(guides)) {
+    const ids = [...fixed, ...guide.examples.map((e) => e.slug), ...guideToc(guide).map((t) => t.id)]
+    expect(ids.length, name).toBe(new Set(ids).size)
   }
 })
 

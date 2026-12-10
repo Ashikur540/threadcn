@@ -1,15 +1,11 @@
 import { existsSync, readFileSync } from "node:fs"
 
-import type { PropRow, SettingRow } from "@/app/docs/_ui/notes-tables"
+import { guides } from "@/app/docs/_guides"
 import registry from "@/registry.json"
 
 // The Props and Settings tables in each guide are written by hand. These tests
 // fail when a component changes and its guide doesn't, so the docs can't drift.
 
-type Notes = { props?: PropRow[]; settings?: SettingRow[] }
-const notes = Object.fromEntries(
-  Object.entries(import.meta.glob<Notes>("../app/docs/_guides/*/notes.tsx", { eager: true })).map(([path, mod]) => [path.split("/").at(-2)!, mod]),
-)
 
 const literals = (text: string) => new Set([...text.matchAll(/"([^"]+)"/g)].map((m) => m[1]))
 const sorted = (set: Set<string>) => [...set].sort()
@@ -68,10 +64,10 @@ function knobsIn(files: string[]) {
 }
 
 test("each guide's Props table lists every variant, size and other fixed choice the component has", () => {
-  for (const [name, { props }] of Object.entries(notes)) {
+  for (const [name, { props }] of Object.entries(guides)) {
     for (const [prop, values] of choiceProps(name)) {
       // A prop name can repeat on different parts (Alert Dialog's box and its Cancel button both take size), so one row must match.
-      const rows = (props ?? []).filter((r) => r.name === prop).map((r) => sorted(literals(r.type)).join(" | "))
+      const rows = (props.rows ?? []).filter((r) => r.name === prop).map((r) => sorted(literals(r.type)).join(" | "))
       expect.soft(rows, `${name}: the Props table should list "${prop}" as ${sorted(values).join(" | ")}`).toContain(sorted(values).join(" | "))
     }
   }
@@ -81,9 +77,9 @@ test("each guide's Props table lists every variant, size and other fixed choice 
 // may list settings that don't apply to every component (a Popover has no ticks), so those are optional.
 // Nothing may be documented that the CSS doesn't list.
 test("each guide's Settings table matches the settings its CSS lists", () => {
-  for (const [name, { settings }] of Object.entries(notes)) {
+  for (const [name, { settings }] of Object.entries(guides)) {
     const { own, shared } = knobs(name)
-    const documented = new Set((settings ?? []).map(([knob]) => knob))
+    const documented = new Set((settings?.rows ?? []).map(([knob]) => knob))
     for (const knob of own) expect.soft(documented.has(knob), `${name}: ${knob} is in ${cssFile(name)}.css but not in the Settings table`).toBe(true)
     for (const knob of documented)
       expect.soft(own.has(knob) || shared.has(knob), `${name}: ${knob} is in the Settings table but no CSS lists it`).toBe(true)
