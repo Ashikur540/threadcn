@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs"
+
 import { catalog, components, groups } from "@/app/_site/catalog"
 import robots from "@/app/robots"
 import sitemap from "@/app/sitemap"
@@ -26,4 +28,12 @@ test("the sitemap has every docs page the sidebar lists", async () => {
   const urls = sitemap().map((e) => e.url)
   for (const p of pages) expect(urls).toContain(`${siteUrl}${p.href}`)
   expect(urls).toHaveLength(pages.length + 1)
+})
+
+// The README is written by hand. This fails when a component is added and the README is not updated.
+test("the README lists every component and the right count", () => {
+  const readme = readFileSync("README.md", "utf8")
+  for (const c of components) expect(readme, c.name).toContain(`(https://threadcn.vercel.app/docs/components/${c.name})`)
+  expect(readme).toContain(`badge/components-${components.length}-`)
+  expect(readme).toContain(`a set of ${components.length} components`)
 })
