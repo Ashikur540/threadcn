@@ -93,8 +93,14 @@
     background-size: 100% 1px;
     background-repeat: no-repeat;
   }
+  /* Shortcut text like "⌘K" is a little softer than the item's text. 80% still passes
+     the contrast check (denim.ts pairs). Red items keep full strength: their text is already
+     only just readable, so any fading would drop below it. */
   .tx-pocket-shortcut {
-    color: color-mix(in srgb, currentColor 70%, transparent);
+    color: color-mix(in srgb, currentColor 80%, transparent);
+  }
+  .tx-pocket-item[data-variant="destructive"] .tx-pocket-shortcut {
+    color: inherit;
   }
 
   /* ---- Accessibility ----
@@ -110,14 +116,21 @@
     :root .tx-pocket {
       border: 1px solid CanvasText;
     }
-    /* The system highlight colors, kept as-is so the active item stands out. */
-    :root .tx-pocket-item[data-highlighted] {
+    /* The system highlight colors, kept as-is so the active item stands out.
+       The destructive selector is listed too: it is as specific as the plain one
+       and comes later after install, so without it a red item would keep its rust. */
+    :root .tx-pocket-item[data-highlighted],
+    :root .tx-pocket-item[data-variant="destructive"][data-highlighted] {
       forced-color-adjust: none;
       background-color: Highlight;
       color: HighlightText;
     }
     :root .tx-pocket-tick {
       border-color: CanvasText;
+    }
+    /* High contrast drops gradient backgrounds, so the dashed divider becomes a real line. */
+    :root .tx-pocket-separator {
+      border-top: 1px solid CanvasText;
     }
     :root .tx-pocket-dot {
       forced-color-adjust: none;

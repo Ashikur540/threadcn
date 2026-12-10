@@ -13,7 +13,7 @@ import type { Button as ButtonPrimitive } from "@base-ui/react/button"
  * (colors, stitch, press) is in styles/button.css, keyed on the tx-button-* classes.
  */
 const buttonVariants = cva(
-  "tx-button relative inline-flex max-w-full shrink-0 cursor-pointer items-center justify-center gap-2 text-center leading-tight font-semibold select-none disabled:cursor-not-allowed [&_svg:not([data-slot=stitch])]:pointer-events-none [&_svg:not([data-slot=stitch])]:shrink-0 [&_svg:not([data-slot=stitch]):not([class*='size-'])]:size-5",
+  "tx-button relative inline-flex max-w-full shrink-0 cursor-pointer items-center justify-center gap-2 text-center leading-tight font-semibold select-none disabled:cursor-not-allowed data-disabled:cursor-not-allowed [&_svg:not([data-slot=stitch])]:pointer-events-none [&_svg:not([data-slot=stitch])]:shrink-0 [&_svg:not([data-slot=stitch]):not([class*='size-'])]:size-5",
   {
     variants: {
       variant: {

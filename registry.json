@@ -281,6 +281,9 @@
           "@media (forced-colors: active)": {
             ":root .tx-button": {
               "border": "1px solid CanvasText"
+            },
+            ":root .tx-button[aria-current=\"page\"]": {
+              "border-width": "3px"
             }
           }
         }
@@ -1032,7 +1035,10 @@
             "background-repeat": "no-repeat"
           },
           ".tx-pocket-shortcut": {
-            "color": "color-mix(in srgb, currentColor 70%, transparent)"
+            "color": "color-mix(in srgb, currentColor 80%, transparent)"
+          },
+          ".tx-pocket-item[data-variant=\"destructive\"] .tx-pocket-shortcut": {
+            "color": "inherit"
           },
           "@media (prefers-reduced-motion: reduce)": {
             ":root .tx-pocket": {
@@ -1043,13 +1049,16 @@
             ":root .tx-pocket": {
               "border": "1px solid CanvasText"
             },
-            ":root .tx-pocket-item[data-highlighted]": {
+            ":root .tx-pocket-item[data-highlighted], :root .tx-pocket-item[data-variant=\"destructive\"][data-highlighted]": {
               "forced-color-adjust": "none",
               "background-color": "Highlight",
               "color": "HighlightText"
             },
             ":root .tx-pocket-tick": {
               "border-color": "CanvasText"
+            },
+            ":root .tx-pocket-separator": {
+              "border-top": "1px solid CanvasText"
             },
             ":root .tx-pocket-dot": {
               "forced-color-adjust": "none",
@@ -1764,7 +1773,7 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
-      "description": "A gray shape that holds the place of content while it loads.",
+      "description": "A faint shape that holds the place of content while it loads.",
       "dependencies": [
         "cn"
       ],
@@ -1931,6 +1940,11 @@
             ":root .tx-accordion-icon, :root .tx-accordion-content": {
               "transition": "none"
             }
+          },
+          "@media (forced-colors: active)": {
+            ":root .tx-accordion-item + .tx-accordion-item": {
+              "border-top": "1px solid CanvasText"
+            }
           }
         }
       }
@@ -1996,6 +2010,7 @@
       "title": "Pagination",
       "description": "Links to move between pages of a long list.",
       "dependencies": [
+        "class-variance-authority",
         "cn"
       ],
       "registryDependencies": [
@@ -2060,6 +2075,10 @@
           "@media (forced-colors: active)": {
             ":root .tx-avatar, :root .tx-avatar-group-count": {
               "border": "1px solid CanvasText"
+            },
+            ":root .tx-avatar-badge": {
+              "forced-color-adjust": "none",
+              "background-color": "CanvasText"
             }
           }
         }
@@ -2103,7 +2122,7 @@
             "font-family": "var(--tx-font-heading)",
             "color": "color-mix(in srgb, currentColor 80%, transparent)"
           },
-          ".tx-table-body .tx-table-row:hover": {
+          ".tx-table-body .tx-table-row:hover:where(:not([data-state=\"selected\"]))": {
             "background-color": "color-mix(in srgb, currentColor 6%, transparent)"
           },
           ".tx-table-row[data-state=\"selected\"]": {

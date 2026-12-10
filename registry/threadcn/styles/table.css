@@ -28,7 +28,8 @@
     font-family: var(--tx-font-heading);
     color: color-mix(in srgb, currentColor 80%, transparent);
   }
-  .tx-table-body .tx-table-row:hover {
+  /* Hover skips a selected row, so pointing at it never makes it look unselected. */
+  .tx-table-body .tx-table-row:hover:where(:not([data-state="selected"])) {
     background-color: color-mix(in srgb, currentColor 6%, transparent);
   }
   .tx-table-row[data-state="selected"] {

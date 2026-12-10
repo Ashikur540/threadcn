@@ -1,4 +1,5 @@
 import type * as React from "react"
+import type { VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 import { buttonVariants } from "@/registry/threadcn/ui/button"
@@ -34,9 +35,11 @@ function PaginationItem({ ...props }: React.ComponentProps<"li">) {
   return <li data-slot="pagination-item" {...props} />
 }
 
+// The same sizes as Button, like shadcn/ui's Pagination.
 type PaginationLinkProps = {
   isActive?: boolean
-} & { size?: "default" | "sm" | "icon" | "icon-sm" } & React.ComponentProps<"a">
+} & Pick<VariantProps<typeof buttonVariants>, "size"> &
+  React.ComponentProps<"a">
 
 function PaginationLink({ className, isActive, size = "icon", children, ...props }: PaginationLinkProps) {
   const variant = isActive ? "leather" : "ghost"

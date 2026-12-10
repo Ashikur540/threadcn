@@ -46,5 +46,10 @@
     :root .tx-avatar-group-count {
       border: 1px solid CanvasText;
     }
+    /* The status dot is only a background color, which high contrast would remove. */
+    :root .tx-avatar-badge {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
   }
 }

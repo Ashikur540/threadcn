@@ -49,4 +49,10 @@
       transition: none;
     }
   }
+  /* High contrast drops gradient backgrounds, so the dashed line between items becomes a real one. */
+  @media (forced-colors: active) {
+    :root .tx-accordion-item + .tx-accordion-item {
+      border-top: 1px solid CanvasText;
+    }
+  }
 }

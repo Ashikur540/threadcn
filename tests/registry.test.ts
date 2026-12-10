@@ -125,7 +125,7 @@ test("each item installs exactly the packages and threadcn parts its file import
     accordion: { deps: ["@base-ui/react", "cn"], parts: ["@threadcn/base"], css: true },
     collapsible: { deps: ["@base-ui/react"], parts: [], css: false },
     breadcrumb: { deps: ["@base-ui/react", "cn"], parts: ["@threadcn/base"], css: true },
-    pagination: { deps: ["cn"], parts: ["@threadcn/button", "@threadcn/stitch"], css: false },
+    pagination: { deps: ["class-variance-authority", "cn"], parts: ["@threadcn/button", "@threadcn/stitch"], css: false },
     avatar: { deps: ["@base-ui/react", "cn"], parts: ["@threadcn/stitch"], css: true },
     table: { deps: ["cn"], parts: ["@threadcn/base"], css: true },
     kbd: { deps: ["cn"], parts: ["@threadcn/base"], css: true },
@@ -137,6 +137,14 @@ test("each item installs exactly the packages and threadcn parts its file import
     sheet: { deps: ["@base-ui/react", "cn"], parts: ["@threadcn/modal", "@threadcn/button", "@threadcn/stitch"], css: true },
     drawer: { deps: ["@base-ui/react", "cn"], parts: ["@threadcn/modal", "@threadcn/stitch"], css: true },
   })
+})
+
+test("menu shortcut text uses the same blend the contrast test measures, and red items don't fade it", () => {
+  expect(denim.pairs).toContainEqual({ fg: { mix: ["surface-foreground", "surface", 0.8] }, bg: "surface", min: 4.5 })
+  expect(denim.pairs).toContainEqual({ fg: { mix: ["field-foreground", "field", 0.8] }, bg: "field", min: 4.5 })
+  const css = readFileSync("registry/threadcn/styles/pocket.css", "utf8")
+  expect(css).toContain("color: color-mix(in srgb, currentColor 80%, transparent)")
+  expect(css).toMatch(/\.tx-pocket-item\[data-variant="destructive"\] \.tx-pocket-shortcut \{\s*color: inherit;/)
 })
 
 test("the field placeholder uses the same blend the contrast test measures", () => {
@@ -200,14 +208,17 @@ test("text on flat parts inherits its color, so it reads on denim and on cream",
 })
 
 test("high-contrast mode keeps highlight, focus and error apart", () => {
-  expect(styles("pocket")).toMatch(/:root \.tx-pocket-item\[data-highlighted\] \{\s*forced-color-adjust: none;\s*background-color: Highlight;/)
+  expect(styles("pocket")).toMatch(/:root \.tx-pocket-item\[data-highlighted\][^{]*\{\s*forced-color-adjust: none;\s*background-color: Highlight;/)
   expect(styles("canvas")).toMatch(/outline: 3px double/)
   expect(styles("canvas")).toMatch(/outline-color: Highlight/)
 })
 
 test("hover never hides an error outline, and disabled toggles never show a pointer", () => {
   expect(styles("canvas")).toContain(".tx-canvas:hover:where(:not(:disabled, [data-disabled]))")
-  for (const name of ["checkbox", "radio-group", "switch", "select"]) expect(ui(name), name).toContain("data-disabled:cursor-not-allowed")
+  // The hover tint is lighter than the selected one, so hovering a selected row must not apply it.
+  expect(styles("table")).toContain('.tx-table-body .tx-table-row:hover:where(:not([data-state="selected"]))')
+  // Button too: as a link (nativeButton={false}) or with focusableWhenDisabled, Base UI sets data-disabled, not the disabled attribute.
+  for (const name of ["checkbox", "radio-group", "switch", "select", "button"]) expect(ui(name), name).toContain("data-disabled:cursor-not-allowed")
 })
 
 test("line tabs mark the active tab in both orientations and stay flat on hover", () => {
@@ -274,4 +285,19 @@ test("svg rules in stitched components never match the stitch itself", () => {
     if (!source.includes("<Stitch")) continue
     for (const [rule] of source.matchAll(/\S*>svg[^\s"]*/g)) expect(rule, file).toContain("data-slot=stitch")
   }
+})
+
+// Windows high contrast mode replaces colors and drops shadows and gradient backgrounds.
+// Anything that shows a state or a line with those alone needs its own rule, or it disappears.
+test("in high contrast mode, states and lines drawn only with color get a rule of their own", () => {
+  const forced = (css: object, inForced = false): string[] =>
+    Object.entries(css).flatMap(([key, value]) =>
+      typeof value !== "object" ? [] : key.startsWith("@") ? forced(value, inForced || key.includes("forced-colors")) : inForced ? key.split(/,\s*(?![^(]*\))/) : [],
+    )
+  const rules = (name: string) => forced(built.registry.items.find((i) => i.name === name)?.css ?? {})
+  expect(rules("button")).toContain(':root .tx-button[aria-current="page"]') // the current page in Pagination
+  expect(rules("pocket")).toContain(':root .tx-pocket-item[data-variant="destructive"][data-highlighted]') // as specific as the rust rule that follows it
+  expect(rules("pocket")).toContain(":root .tx-pocket-separator") // menu dividers
+  expect(rules("avatar")).toContain(":root .tx-avatar-badge") // the status dot
+  expect(rules("accordion")).toContain(":root .tx-accordion-item + .tx-accordion-item") // the line between questions
 })

@@ -121,6 +121,11 @@ export const denim = {
     { fg: 'field-foreground', bg: 'field', min: 4.5 },
     // placeholder text in a field (canvas.css uses the same 70% blend)
     { fg: { mix: ['field-foreground', 'field', 0.7] }, bg: 'field', min: 4.5 },
+    // menu shortcut text like "⌘K" (pocket.css uses the same 80% blend) on a plain and a
+    // highlighted item. On red items it keeps full strength, covered by the invalid and
+    // patch-destructive pairs.
+    { fg: { mix: ['surface-foreground', 'surface', 0.8] }, bg: 'surface', min: 4.5 },
+    { fg: { mix: ['field-foreground', 'field', 0.8] }, bg: 'field', min: 4.5 },
     // error text on the fabric, its texture lines, and inside cards
     { fg: 'invalid', bg: 'fabric', min: 4.5 },
     { fg: 'invalid', bg: 'fabric-highlight', min: 4.5 },
