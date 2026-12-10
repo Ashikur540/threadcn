@@ -1,4 +1,4 @@
-import { C, ExternalLink, List } from "../../_ui/page-shell"
+import { C, ExternalLink } from "../../_ui/page-shell"
 import type { Guide } from "../types"
 import KbdGroupExample from "./group"
 import KbdInText from "./in-text"

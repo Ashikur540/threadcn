@@ -1,5 +1,5 @@
 import { BaseUiLink } from "../../_ui/guide-notes"
-import { C, List } from "../../_ui/page-shell"
+import { C } from "../../_ui/page-shell"
 import type { Guide } from "../types"
 import ScrollAreaBoth from "./both"
 import ScrollAreaHorizontal from "./horizontal"

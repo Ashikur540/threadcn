@@ -1,4 +1,4 @@
-import { C, List } from "../../_ui/page-shell"
+import { C } from "../../_ui/page-shell"
 import type { Guide } from "../types"
 import SpinnerInButton from "./in-button"
 import SpinnerSizes from "./sizes"
