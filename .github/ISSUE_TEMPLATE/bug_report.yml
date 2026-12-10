@@ -1,0 +1,29 @@
+name: Bug report
+description: A component looks wrong, behaves wrong, or fails to install.
+labels: [bug]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      description: Which component, like Button or Select.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead. A screenshot helps a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Code that shows it
+      description: The smallest piece of code that shows the problem, or a link to a sandbox or repo.
+      render: tsx
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and system
+      description: Like "Safari 19 on macOS" or "Chrome on Android". Also say if you used a screen reader or high contrast mode.
